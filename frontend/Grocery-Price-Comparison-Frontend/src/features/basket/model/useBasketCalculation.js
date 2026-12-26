@@ -24,8 +24,8 @@ function toBasketRequest({ items, excludedProductIds, travel, location, strictne
   };
 }
 
-export function useBasketCalculation({ items, travel, location, maximumStores, strictness = "normal", onExclusionsChange }) {
-  const key = JSON.stringify([items, travel, location, maximumStores, strictness]);
+export function useBasketCalculation({ items, travel, location, strictness = "normal", onExclusionsChange }) {
+  const key = JSON.stringify([items, travel, location, strictness]);
   const [state, setState] = useState({ key, status: "idle", hasCalculated: false });
   const pendingRequest = useRef(null);
 

@@ -30,7 +30,6 @@ function BasketDraft({ items }) {
   const [travel, setTravel] = useState(initialTravelSettings);
   const savedSettings = useSavedTravelSettings({ optional: true });
   const savedTrip = readSavedTravelOverrides(savedSettings.data);
-  const maximumStores = 1;
   const [startingPoint, setStartingPoint] = useState(null);
   const [addressDraft, setAddressDraft] = useState(null);
   const location = useLocationStore((state) => state.currentLocation);
@@ -52,7 +51,7 @@ function BasketDraft({ items }) {
   const {
     calculate, result, error, isLoading, isPreparing, catalog, catalogReady, hasCalculated, needsRecalculation,
   } = useBasketCalculation({
-    items, travel, location: travelOrigin, maximumStores, onExclusionsChange: setExcludedProductIds,
+    items, travel, location: travelOrigin, onExclusionsChange: setExcludedProductIds,
     strictness,
   });
   const { selectedStore, onSelectStore } = useBasketStoreSelection(result);
