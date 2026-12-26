@@ -11,16 +11,14 @@ test("saved fuel settings round-trip through the account form", () => {
     fuelLitersPer100Km: 8,
     fuelPricePerLitre: 1.5,
     maxKm: 20,
-    maxStores: 2,
   };
   const defaults = readTripDefaults(settings);
   assert.deepEqual(toUserSettings(defaults), settings);
 });
 
-test("missing settings keep guest defaults and older limits fit the basket API", () => {
+test("missing settings keep guest defaults", () => {
   assert.equal(readTripDefaults().travel.enabled, false);
-  const defaults = readTripDefaults({ maxStores: 8, costPerKm: 0 });
-  assert.equal(defaults.maximumStores, 3);
+  const defaults = readTripDefaults({ costPerKm: 0 });
   assert.equal(defaults.travel.rate, "0");
   assert.equal(defaults.point, null);
 });

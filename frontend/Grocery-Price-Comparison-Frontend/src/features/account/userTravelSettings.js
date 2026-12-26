@@ -9,7 +9,6 @@ export function readTripDefaults(settings) {
   const usesFuel = settings?.fuelLitersPer100Km != null && settings?.fuelPricePerLitre != null;
   return {
     point,
-    maximumStores: Math.max(1, Math.min(3, settings?.maxStores ?? 1)),
     travel: {
       enabled: Boolean(point),
       mode: usesFuel ? "fuel" : "rate",
@@ -41,7 +40,7 @@ function optionalNumber(value) {
   return number;
 }
 
-export function toUserSettings({ point, travel, maximumStores }) {
+export function toUserSettings({ point, travel }) {
   const usesFuel = travel.mode === "fuel";
   const coordinates = getCoordinates(point);
   const address = point?.address?.trim() || null;
@@ -57,6 +56,5 @@ export function toUserSettings({ point, travel, maximumStores }) {
     fuelLitersPer100Km: usesFuel ? optionalNumber(travel.consumption) : null,
     fuelPricePerLitre: usesFuel ? optionalNumber(travel.fuelPrice) : null,
     maxKm: optionalNumber(travel.maxKm),
-    maxStores: maximumStores,
   };
 }

@@ -22,7 +22,7 @@ export default function TravelDefaultsForm({ settings }) {
   const [draft, setDraft] = useState(() => readTripDefaults(settings));
   const [status, setStatus] = useState({});
   const request = useAccountApi();
-  const { point, travel, maximumStores } = draft;
+  const { point, travel } = draft;
   const errorKind = status.error && classifyApiError(status.error);
   const disabled = status.pending || errorKind === "forbidden";
 
@@ -34,12 +34,6 @@ export default function TravelDefaultsForm({ settings }) {
   function changeTravel(event) {
     const { name, value } = event.target;
     setDraft((previous) => ({ ...previous, travel: { ...previous.travel, [name]: value } }));
-    setStatus({});
-  }
-
-  function changeMaximumStores(event) {
-    const limit = Number(event.target.value);
-    setDraft((previous) => ({ ...previous, maximumStores: limit }));
     setStatus({});
   }
 
@@ -71,13 +65,6 @@ export default function TravelDefaultsForm({ settings }) {
         <Card>
           <CardHeader><h2 className="font-semibold">Default trip settings</h2></CardHeader>
           <CardContent className="space-y-4">
-            <label className="grid gap-1 text-sm">
-              Maximum stores to visit
-              <select className="h-9 max-w-28 rounded-md border bg-background px-2"
-                value={maximumStores} onChange={changeMaximumStores}>
-                {[1, 2, 3].map((limit) => <option key={limit} value={limit}>{limit}</option>)}
-              </select>
-            </label>
             <label className="grid gap-1 text-sm">
               Cost calculation
               <select className="h-9 rounded-md border bg-background px-2" name="mode"
