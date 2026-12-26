@@ -54,8 +54,7 @@ public class UserSettingsIntegrationTests
             CostPerKm: null,
             FuelLitersPer100Km: 6.5,
             FuelPricePerLitre: 1.659m,
-            MaxKm: 10,
-            MaxStores: 2
+            MaxKm: 10
         );
     }
 
@@ -74,7 +73,6 @@ public class UserSettingsIntegrationTests
         Assert.Null(dto.FuelLitersPer100Km);
         Assert.Null(dto.FuelPricePerLitre);
         Assert.Null(dto.MaxKm);
-        Assert.Null(dto.MaxStores);
     }
 
     // Jonas saves his settings, then reads them: GET returns the same values.
@@ -99,13 +97,12 @@ public class UserSettingsIntegrationTests
         SignInWith("google-oauth2|1048", "jonas@gmail.com");
         var first = ValidSettings();
         await _controller.SaveSettings(first);
-        var second = first with { MaxKm = 20, MaxStores = 3 };
+        var second = first with { MaxKm = 20 };
         await _controller.SaveSettings(second);
 
         using var freshContext = new AppDbContext(_options);
         var row = Assert.Single(freshContext.UserSettings);
         Assert.Equal(second.MaxKm, row.MaxKm);
-        Assert.Equal(second.MaxStores, row.MaxStores);
     }
 
     // Jonas sends a negative max distance: he gets 400, and nothing is saved. 
@@ -114,7 +111,7 @@ public class UserSettingsIntegrationTests
     {
         SignInWith("google-oauth2|1048", "jonas@gmail.com");
         var first = ValidSettings();
-        var second = first with { MaxKm = -10, MaxStores = 3 };
+        var second = first with { MaxKm = -10 };
         var result = await _controller.SaveSettings(second);
 
         var badRequest = Assert.IsType<BadRequestObjectResult>(result);
@@ -141,7 +138,6 @@ public class UserSettingsIntegrationTests
         Assert.Null(dto.FuelLitersPer100Km);
         Assert.Null(dto.FuelPricePerLitre);
         Assert.Null(dto.MaxKm);
-        Assert.Null(dto.MaxStores);
     }
     
 } 

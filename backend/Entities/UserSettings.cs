@@ -12,5 +12,4 @@ public class UserSettings
     public double? FuelLitersPer100Km { get; set; }
     public decimal? FuelPricePerLitre { get; set; }
     public double? MaxKm { get; set; }
-    public int? MaxStores { get; set; }
 }

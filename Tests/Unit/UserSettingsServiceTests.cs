@@ -23,8 +23,7 @@ public class UserSettingsServiceTests
             CostPerKm: null,
             FuelLitersPer100Km: 6.5,
             FuelPricePerLitre: 1.659m,
-            MaxKm: 10,
-            MaxStores: 2
+            MaxKm: 10
         );
     }
 
@@ -45,8 +44,7 @@ public class UserSettingsServiceTests
             CostPerKm: null,
             FuelLitersPer100Km: null,
             FuelPricePerLitre: null,
-            MaxKm: null,
-            MaxStores: null
+            MaxKm: null
         );
         var problems = _service.FindProblems(empty);
         Assert.Empty(problems);
@@ -64,15 +62,6 @@ public class UserSettingsServiceTests
     {
         var problems = _service.FindProblems(ValidSettings() with { MaxKm = -10 });
         Assert.Contains("Maximum distance must be more than 0 km.", problems);
-    }
-
-    [Theory]
-    [InlineData(0)]
-    [InlineData(4)]
-    public void FindProblems_MaxStoresOutsideBasketLimit_ReturnsProblem(int limit)
-    {
-        var problems = _service.FindProblems(ValidSettings() with { MaxStores = limit });
-        Assert.Contains("Maximum number of stores must be between 1 and 3.", problems);
     }
 
     [Fact]

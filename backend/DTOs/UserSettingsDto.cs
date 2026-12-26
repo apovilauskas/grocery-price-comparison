@@ -7,6 +7,5 @@ public record UserSettingsDto(
     decimal? CostPerKm,
     double? FuelLitersPer100Km,
     decimal? FuelPricePerLitre,
-    double? MaxKm,
-    int? MaxStores
+    double? MaxKm
 );

@@ -561,9 +561,6 @@ namespace backend.Migrations
                     b.Property<double?>("MaxKm")
                         .HasColumnType("double precision");
 
-                    b.Property<int?>("MaxStores")
-                        .HasColumnType("integer");
-
                     b.Property<string>("StartAddress")
                         .HasMaxLength(300)
                         .HasColumnType("character varying(300)");

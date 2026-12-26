@@ -31,8 +31,7 @@ public class UserSettingsService : IUserSettingsService
                 CostPerKm: null,
                 FuelLitersPer100Km: null,
                 FuelPricePerLitre: null,
-                MaxKm: null,
-                MaxStores: null
+                MaxKm: null
             );
         }
         return ToDto(settings);
@@ -68,8 +67,6 @@ public class UserSettingsService : IUserSettingsService
 
         if (settings.MaxKm <= 0)
             problems.Add("Maximum distance must be more than 0 km.");
-        if (settings.MaxStores is < 1 or > 3)
-            problems.Add("Maximum number of stores must be between 1 and 3.");
 
         return problems;
     }
@@ -89,7 +86,6 @@ public class UserSettingsService : IUserSettingsService
         settings.FuelLitersPer100Km = dto.FuelLitersPer100Km;
         settings.FuelPricePerLitre = dto.FuelPricePerLitre;
         settings.MaxKm = dto.MaxKm;
-        settings.MaxStores = dto.MaxStores;
 
         await _userSettingsRepository.AddOrUpdateUserSettingsAsync(settings);
         return ToDto(settings);
@@ -104,8 +100,7 @@ public class UserSettingsService : IUserSettingsService
             CostPerKm: settings.CostPerKm,
             FuelLitersPer100Km: settings.FuelLitersPer100Km,
             FuelPricePerLitre: settings.FuelPricePerLitre,
-            MaxKm: settings.MaxKm,
-            MaxStores: settings.MaxStores
+            MaxKm: settings.MaxKm
         );
     }
 }
